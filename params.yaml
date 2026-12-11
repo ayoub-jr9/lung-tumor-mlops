@@ -8,7 +8,7 @@ data:
   random_state: 42
 
 model:
-  type: random_forest      # random_forest ou logistic_regression
+  type: logistic_regression      # random_forest ou logistic_regression
   n_estimators: 200
   max_depth: 6
 

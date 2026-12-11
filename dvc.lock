@@ -56,7 +56,7 @@ stages:
         data.random_state: 42
         data.test_size: 0.2
         model:
-          type: random_forest
+          type: logistic_regression
           n_estimators: 200
           max_depth: 6
         quality_gate:
@@ -65,9 +65,9 @@ stages:
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: 00a7cd012bd2d3d96b910be24a87a73e
-      size: 1894790
+      md5: aac2646bfdf60ca7999e26720752407f
+      size: 2349
     - path: reports/metrics.json
       hash: md5
-      md5: 601a4444ccb7faaf2131cf45384c6a17
-      size: 258
+      md5: c599ceff36ef7f670b55cebadf1217ff
+      size: 264
