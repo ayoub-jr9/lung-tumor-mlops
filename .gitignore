@@ -1,0 +1,15 @@
+# Environnement Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Fichiers produits pendant l'utilisation (pas versionnés)
+logs/
+data/new/
+
+# Éditeurs / systèmes
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,4 @@
+# Développement : dépendances de l'API + tests + DVC
+-r requirements.txt
+pytest==9.2.0
+dvc==3.67.1

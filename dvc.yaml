@@ -1,0 +1,39 @@
+# Pipeline DVC : « dvc repro » exécute uniquement les étapes dont
+# le code, les données ou les paramètres ont changé.
+stages:
+  generate:
+    cmd: python -m src.generate_data
+    deps:
+      - src/generate_data.py
+    params:
+      - data.n_samples
+      - data.include_production
+    outs:
+      - data/raw/lung_nodules.csv
+
+  validate:
+    cmd: python -m src.validate_data
+    deps:
+      - src/validate_data.py
+      - data/raw/lung_nodules.csv
+    outs:
+      - reports/data_validation.json:
+          cache: false
+
+  train:
+    cmd: python -m src.train
+    deps:
+      - src/train.py
+      - src/config.py
+      - data/raw/lung_nodules.csv
+      - reports/data_validation.json
+    params:
+      - data.test_size
+      - data.random_state
+      - model
+      - quality_gate
+    outs:
+      - models/model.joblib
+    metrics:
+      - reports/metrics.json:
+          cache: false

@@ -1,0 +1,12 @@
+{
+  "age": 68,
+  "sexe": 1,
+  "paquets_annee": 40,
+  "taille_nodule_mm": 22,
+  "densite_hu": 20,
+  "spiculation": 1,
+  "contour_irregulier": 1,
+  "lobe_superieur": 1,
+  "croissance_mm_an": 3.5,
+  "antecedents_familiaux": 0
+}

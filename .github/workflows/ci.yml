@@ -1,0 +1,41 @@
+# Intégration continue : à chaque push et à chaque Pull Request
+name: CI - pipeline DVC et tests
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+
+      - name: Installer Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dépendances (dont DVC)
+        run: pip install -r requirements-dev.txt
+
+      - name: Exécuter le pipeline DVC (données -> validation -> entraînement)
+        run: dvc repro
+
+      - name: Afficher les métriques
+        run: dvc metrics show
+
+      - name: Lancer les tests
+        run: pytest -v
+
+      - name: Publier les métriques comme artefact
+        uses: actions/upload-artifact@v7
+        with:
+          name: metrics
+          path: reports/metrics.json
+
+      - name: Vérifier que l'image Docker se construit
+        run: docker build -t lung-tumor-api:ci .

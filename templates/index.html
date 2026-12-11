@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nodule pulmonaire : bénin ou malin ?</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #1f2933; }
+    h1 { font-size: 1.4rem; margin-bottom: .2rem; }
+    p.sous-titre { color: #616e7c; margin-top: 0; }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1rem; margin: 1.5rem 0; }
+    label { display: flex; flex-direction: column; font-size: .85rem; color: #3e4c59; }
+    input { font-size: 1rem; padding: .35rem .5rem; margin-top: .2rem; border: 1px solid #cbd2d9; border-radius: 4px; }
+    button { grid-column: 1 / -1; font-size: 1rem; padding: .6rem; border: 0; border-radius: 4px; background: #1f2933; color: #fff; cursor: pointer; }
+    #resultat { padding: 1rem; border-radius: 6px; font-weight: 600; display: none; }
+    #resultat.malin { display: block; background: #fde2e1; color: #8a1c1c; border: 1px solid #f5a9a5; }
+    #resultat.benin { display: block; background: #e3f6e8; color: #1d6b35; border: 1px solid #a6dcb6; }
+    #resultat.erreur { display: block; background: #fff4d6; color: #7a5300; border: 1px solid #f0d58a; font-weight: 400; }
+    small { color: #7b8794; }
+  </style>
+</head>
+<body>
+  <h1>Nodule pulmonaire : bénin ou malin ?</h1>
+  <p class="sous-titre">Données synthétiques, à usage pédagogique uniquement.</p>
+
+  <form id="formulaire">
+    {% for champ in champs %}
+    <label>{{ champ }}
+      <input type="number" step="any" name="{{ champ }}" value="{{ exemple[champ] }}" required>
+    </label>
+    {% endfor %}
+    <button type="submit">Prédire</button>
+  </form>
+
+  <div id="resultat"></div>
+  <p><small>sexe : 0 = femme, 1 = homme · spiculation, contour_irregulier, lobe_superieur,
+    antecedents_familiaux : 0 = non, 1 = oui</small></p>
+
+  <script>
+    const form = document.getElementById("formulaire");
+    const zone = document.getElementById("resultat");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const patient = {};
+      for (const input of form.querySelectorAll("input")) {
+        patient[input.name] = Number(input.value);
+      }
+      const rep = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(patient),
+      });
+      const data = await rep.json();
+      if (!rep.ok) {
+        zone.className = "erreur";
+        zone.textContent = "Données refusées : " + data.erreurs.join(" ; ");
+        return;
+      }
+      const pct = (data.probabilite_malin * 100).toFixed(1);
+      zone.className = data.prediction;
+      zone.textContent = "Prédiction : " + (data.prediction === "malin" ? "MALIN" : "BÉNIN")
+        + " (probabilité de malignité : " + pct + " %)";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Fichiers à ne pas envoyer à Docker lors du « docker build »
+venv/
+.venv/
+.git/
+.dvc/cache/
+.dvc/tmp/
+data/
+logs/
+tests/
+.pytest_cache/
+**/__pycache__/
+*.pyc
