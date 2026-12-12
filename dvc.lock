@@ -9,20 +9,20 @@ stages:
       size: 4704
     params:
       params.yaml:
-        data.include_production: false
+        data.include_production: true
         data.n_samples: 1000
     outs:
     - path: data/raw/lung_nodules.csv
       hash: md5
-      md5: 3a5b2eefaa04e46372e2e16335b8e15c
-      size: 33218
+      md5: e0eb70b91a6008b634dbe8a98afdd0de
+      size: 43200
   validate:
     cmd: python -m src.validate_data
     deps:
     - path: data/raw/lung_nodules.csv
       hash: md5
-      md5: 3a5b2eefaa04e46372e2e16335b8e15c
-      size: 33218
+      md5: e0eb70b91a6008b634dbe8a98afdd0de
+      size: 43200
     - path: src/validate_data.py
       hash: md5
       md5: de00e329d40533e4dbe756559a66fbe8
@@ -30,18 +30,18 @@ stages:
     outs:
     - path: reports/data_validation.json
       hash: md5
-      md5: e17f1812856c24c0af5b546f9663f593
+      md5: 5a2528f4a38d2fead5ea85be6d094a7e
       size: 157
   train:
     cmd: python -m src.train
     deps:
     - path: data/raw/lung_nodules.csv
       hash: md5
-      md5: 3a5b2eefaa04e46372e2e16335b8e15c
-      size: 33218
+      md5: e0eb70b91a6008b634dbe8a98afdd0de
+      size: 43200
     - path: reports/data_validation.json
       hash: md5
-      md5: e17f1812856c24c0af5b546f9663f593
+      md5: 5a2528f4a38d2fead5ea85be6d094a7e
       size: 157
     - path: src/config.py
       hash: md5
@@ -65,9 +65,9 @@ stages:
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: aac2646bfdf60ca7999e26720752407f
+      md5: 398e39a75e658cf11b981e51ec532bff
       size: 2349
     - path: reports/metrics.json
       hash: md5
-      md5: c599ceff36ef7f670b55cebadf1217ff
-      size: 264
+      md5: ffde7307db9265dc7dd8e0f5500c412d
+      size: 267

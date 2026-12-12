@@ -1,9 +1,9 @@
 {
   "fichier": "data/raw/lung_nodules.csv",
-  "n_lignes": 1000,
+  "n_lignes": 1300,
   "n_colonnes": 11,
   "valide": true,
   "erreurs": [],
-  "n_benins": 660,
-  "n_malins": 340
+  "n_benins": 809,
+  "n_malins": 491
 }
